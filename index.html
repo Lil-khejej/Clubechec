@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club d'Échecs de Saint-André</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+:root{
+--bg:#0f172a;
+--card:#1e293b;
+--accent:#fbbf24;
+--text:#f8fafc;
+--muted:#94a3b8;
+}
+
+*{box-sizing:border-box;font-family:Inter,sans-serif}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+}
+
+header{
+background:#020617;
+padding:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.6);
+}
+
+.logoBox{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+}
+
+.logo{
+width:46px;
+height:46px;
+}
+
+.clubName{
+font-size:18px;
+font-weight:800;
+letter-spacing:2px;
+}
+
+.clubCity{
+font-size:12px;
+color:var(--accent);
+font-weight:600;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:10px;
+}
+
+.card{
+background:var(--card);
+border-radius:14px;
+padding:14px;
+margin-bottom:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+h3{margin:6px 0 12px}
+
+button{
+padding:12px;
+border:none;
+border-radius:10px;
+background:#3b82f6;
+color:white;
+font-weight:600;
+width:100%;
+margin-top:6px;
+}
+
+input,select{
+padding:12px;
+border:none;
+border-radius:10px;
+width:100%;
+margin:6px 0;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+font-size:14px;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #334155;
+}
+
+.badge{
+font-size:10px;
+padding:4px 6px;
+border-radius:6px;
+margin-left:4px;
+}
+
+.leader{background:gold;color:black}
+.veteran{background:#9333ea}
+.streak{background:#fb923c}
+.elite{background:#22c55e}
+
+.podium{
+display:flex;
+gap:6px;
+justify-content:center;
+}
+
+.podium div{
+padding:10px;
+border-radius:10px;
+font-size:12px;
+text-align:center;
+}
+
+.gold{background:#fbbf24;color:black}
+.silver{background:#d1d5db;color:black}
+.bronze{background:#b45309}
+
+.profile{
+position:fixed;
+top:0;
+left:0;
+right:0;
+bottom:0;
+background:#020617;
+padding:20px;
+display:none;
+overflow:auto;
+}
+
+.themeGrid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:6px;
+}
+
+.themeBtn{
+height:28px;
+border-radius:6px;
+border:none;
+}
+
+.history{
+max-height:200px;
+overflow:auto;
+font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logoBox">
+
+<svg class="logo" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="45" fill="#1e3a8a"/>
+<text x="50" y="62" text-anchor="middle" font-size="50" fill="#fbbf24" font-weight="bold">♞</text>
+</svg>
+
+<div>
+<div class="clubName">CLUB D'ÉCHECS</div>
+<div class="clubCity">SAINT-ANDRÉ</div>
+</div>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h3>🎨 Thèmes</h3>
+
+<div class="themeGrid">
+
+<button class="themeBtn" style="background:#0f172a" onclick="setTheme('#0f172a')"></button>
+<button class="themeBtn" style="background:#1e293b" onclick="setTheme('#1e293b')"></button>
+<button class="themeBtn" style="background:#020617" onclick="setTheme('#020617')"></button>
+<button class="themeBtn" style="background:#0ea5e9" onclick="setTheme('#0ea5e9')"></button>
+<button class="themeBtn" style="background:#9333ea" onclick="setTheme('#9333ea')"></button>
+
+<button class="themeBtn" style="background:#ef4444" onclick="setTheme('#ef4444')"></button>
+<button class="themeBtn" style="background:#22c55e" onclick="setTheme('#22c55e')"></button>
+<button class="themeBtn" style="background:#f97316" onclick="setTheme('#f97316')"></button>
+<button class="themeBtn" style="background:#eab308" onclick="setTheme('#eab308')"></button>
+<button class="themeBtn" style="background:#14b8a6" onclick="setTheme('#14b8a6')"></button>
+
+<button class="themeBtn" style="background:#64748b" onclick="setTheme('#64748b')"></button>
+<button class="themeBtn" style="background:#334155" onclick="setTheme('#334155')"></button>
+<button class="themeBtn" style="background:#1d4ed8" onclick="setTheme('#1d4ed8')"></button>
+<button class="themeBtn" style="background:#7c3aed" onclick="setTheme('#7c3aed')"></button>
+<button class="themeBtn" style="background:#be123c" onclick="setTheme('#be123c')"></button>
+
+<button class="themeBtn" style="background:#065f46" onclick="setTheme('#065f46')"></button>
+<button class="themeBtn" style="background:#78350f" onclick="setTheme('#78350f')"></button>
+<button class="themeBtn" style="background:#374151" onclick="setTheme('#374151')"></button>
+<button class="themeBtn" style="background:#0c4a6e" onclick="setTheme('#0c4a6e')"></button>
+<button class="themeBtn" style="background:#4c1d95" onclick="setTheme('#4c1d95')"></button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>👤 Ajouter joueur</h3>
+
+<input id="prenom" placeholder="Prénom">
+<input id="nom" placeholder="Nom">
+
+<button onclick="addPlayer()">Ajouter</button>
+
+</div>
+
+<div class="card">
+
+<h3>⚡ Ajouter match</h3>
+
+<select id="p1"></select>
+<select id="p2"></select>
+
+<select id="result">
+<option value="1">Victoire joueur 1</option>
+<option value="2">Victoire joueur 2</option>
+<option value="draw">Pat</option>
+</select>
+
+<button onclick="addMatch()">Valider</button>
+
+</div>
+
+<div class="card">
+
+<h3>🏆 Podium</h3>
+<div class="podium" id="podium"></div>
+
+</div>
+
+<div class="card">
+
+<h3>📊 Classement</h3>
+
+<input id="search" placeholder="Rechercher joueur..." oninput="render()">
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Joueur</th>
+<th>ELO</th>
+<th></th>
+</tr>
+</thead>
+<tbody id="ranking"></tbody>
+</table>
+
+</div>
+
+<div class="card">
+
+<h3>📜 Historique</h3>
+<div id="history" class="history"></div>
+
+</div>
+
+</div>
+
+<div id="profile" class="profile">
+
+<button onclick="closeProfile()">← Retour</button>
+
+<h2 id="profileName"></h2>
+
+<canvas id="chart"></canvas>
+
+<div id="profileStats"></div>
+
+</div>
+
+<script>
+
+let players=JSON.parse(localStorage.getItem("players"))||[];
+let matches=JSON.parse(localStorage.getItem("matches"))||[];
+
+function save(){
+localStorage.setItem("players",JSON.stringify(players));
+localStorage.setItem("matches",JSON.stringify(matches));
+}
+
+function name(p){
+return (p.nom+" "+p.prenom).toUpperCase();
+}
+
+function setTheme(color){
+document.body.style.background=color;
+}
+
+function addPlayer(){
+
+let prenom=document.getElementById("prenom").value.trim();
+let nom=document.getElementById("nom").value.trim();
+
+if(!prenom||!nom)return;
+
+players.push({
+prenom,
+nom,
+elo:50,
+wins:0,
+games:0,
+history:[50]
+});
+
+save();
+render();
+}
+
+function addMatch(){
+
+let i1=p1.value;
+let i2=p2.value;
+let r=result.value;
+
+if(i1==i2)return;
+
+let a=players[i1];
+let b=players[i2];
+
+a.games++;
+b.games++;
+
+if(r=="1"){
+a.elo+=15;
+b.elo-=5;
+a.wins++;
+}
+
+if(r=="2"){
+b.elo+=15;
+a.elo-=5;
+b.wins++;
+}
+
+if(r=="draw"){
+a.elo+=5;
+b.elo+=5;
+}
+
+a.history.push(a.elo);
+b.history.push(b.elo);
+
+matches.unshift(name(a)+" vs "+name(b));
+
+save();
+render();
+}
+
+function badge(p,i){
+
+let b="";
+
+if(i==0)b+="<span class='badge leader'>👑</span>";
+if(p.games>=10)b+="<span class='badge veteran'>🎯</span>";
+if(p.wins>=5)b+="<span class='badge streak'>🔥</span>";
+if(p.elo>=100)b+="<span class='badge elite'>💎</span>";
+
+return b;
+}
+
+function openProfile(i){
+
+let p=players[i];
+
+profile.style.display="block";
+profileName.innerText=name(p);
+
+profileStats.innerHTML="ELO: "+p.elo+"<br>Matchs: "+p.games+"<br>Victoires: "+p.wins;
+
+new Chart(chart,{
+type:'line',
+data:{
+labels:p.history.map((_,i)=>i),
+datasets:[{
+label:'ELO',
+data:p.history,
+borderColor:'#3b82f6'
+}]
+}
+});
+}
+
+function closeProfile(){
+profile.style.display="none";
+}
+
+function render(){
+
+players.sort((a,b)=>b.elo-a.elo);
+
+let search=document.getElementById("search").value.toLowerCase();
+
+let html="";
+
+players.forEach((p,i)=>{
+
+if(!name(p).toLowerCase().includes(search))return;
+
+html+=`
+<tr onclick="openProfile(${i})">
+<td>${i+1}</td>
+<td>${name(p)} ${badge(p,i)}</td>
+<td>${p.elo}</td>
+<td><button onclick="event.stopPropagation();players.splice(${i},1);save();render()">🗑</button></td>
+</tr>
+`;
+});
+
+ranking.innerHTML=html;
+
+let pod="";
+
+players.slice(0,3).forEach((p,i)=>{
+let c=["gold","silver","bronze"][i];
+pod+=`<div class="${c}">${name(p)}<br>${p.elo}</div>`;
+});
+
+podium.innerHTML=pod;
+
+let h="";
+matches.forEach(m=>h+="<div>"+m+"</div>");
+history.innerHTML=h;
+
+let options="";
+
+players
+.slice()
+.sort((a,b)=>a.nom.localeCompare(b.nom))
+.forEach((p,i)=>{
+options+=`<option value="${i}">${name(p)}</option>`;
+});
+
+p1.innerHTML=options;
+p2.innerHTML=options;
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
